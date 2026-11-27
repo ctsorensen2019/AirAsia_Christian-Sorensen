@@ -1,4 +1,4 @@
-# HW3 Test Report: AirAsia Gift Card Management
+# HW3 and H4 Test Report: AirAsia Gift Card Management
 
 **Tester:** Christian Sorensen
 **Date:** 11/15 and 11/27/2026
@@ -24,6 +24,8 @@
 | T14 | Add Customer |  |
 | T15 | Successful redemption |  |
 | T16 | Insufficient point redemption |  |
+| T17 | Log out | |
+| T18 | Customer profile shows only own data | |
 
 ---
 
@@ -190,3 +192,23 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 **Status:** Pass / Fail
 
 ---
+
+## T17: Log out
+**Steps and input:**
+1. Log in as `pjones` / `acrobat`.
+2. Click Log Out in the navigation.
+3. Press the browser Back button, then open `/card-list.php` directly.
+
+**Expected result:** The user is returned to `login.php` with a logged-out message. Back and direct access redirect to `login.php`, and no protected content is shown.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T18: Customer profile shows only own data
+**Steps and input:**
+1. Log in as `pjones` / `acrobat` and open `/customer-profile.php`.
+2. Open `/customer-profile.php?userId=1` and `?user_id=1`.
+3. Log out, log in as `bsmith` / `mysecret`, and open `/customer-profile.php`.
+
+**Expected result:** The profile always shows only the logged-in Customer's name, account type and points, and ignores any ID in the URL. The Admin sees an Access Denied message (HTTP 403).
+**Actual result:**
+**Status:** Pass / Fail

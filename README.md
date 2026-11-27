@@ -49,6 +49,12 @@ README.md  test-report.md  ai-use.txt
 | Add a Gift Card | card-add.php | GIFTCARD | The new card appearing in the list as "Yes Very Cool". See images folder for verification. |
 | Update a Gift Card | card-update.php | GIFTCARD | Name changed from “Yes Very Cool” to “Yes Very Cool!!!!” on the details page. See images folder for verification. |
 | Delete a Gift Card | card-delete.php | GIFTCARD | Confirmation page naming ID 21, "Yes Very Cool, then the list without it. See images folder for verification. |
+| Log In | login.php, authenticate.php, includes/auth.php | USER | T09 (Admin login), T10 (Customer login), T11 (invalid login). See test-report.md. |
+| Log Out | logout.php, includes/auth.php | USER | Not yet covered by a numbered test. Add a test to test-report.md, or record it under T09/T10. |
+| Restrict Access by Login and Role | includes/auth.php, includes/authorization.php, all pages | USER | T12 (unauthenticated page access), T13 (Customer attempts Admin page access). See test-report.md. |
+| Add a Customer | cust-add.php | USER, ACCOUNT | T14 (Add Customer). See test-report.md. |
+| View My Profile | customer-profile.php | USER, ACCOUNT | Not yet covered by a numbered test. Add a test to test-report.md. |
+| Redeem a Gift Card | redeem.php, process-redemption.php | ACCOUNT, GIFTCARD, REDEMPTION | T15 (successful redemption), T16 (insufficient points). See test-report.md. |
 
 ## Known Limitations
 This application is for local classroom use. It has no login, authorization, or CSRF protection yet (HW4).
