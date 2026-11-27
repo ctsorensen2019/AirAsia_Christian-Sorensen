@@ -35,3 +35,6 @@ One AI suggestion you tested, revised, or rejected:
 A brief explanation of how you verified the final code and database behavior:
     -sqlite3 database/rewards.db "SELECT COUNT(*) FROM ACCOUNT; SELECT COUNT(*) FROM GIFTCARD;"
     -Through the readme.md and test-report.md processes I manually verified everything was correct.
+
+
+11/27:

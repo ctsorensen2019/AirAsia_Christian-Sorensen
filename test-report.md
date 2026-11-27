@@ -1,21 +1,29 @@
 # HW3 Test Report: AirAsia Gift Card Management
 
-**Tester:** <!-- your name -->
-**Date:** <!-- date -->
+**Tester:** Christian Sorensen
+**Date:** 11/15 and 11/27/2026
 **Environment:** GitHub Codespaces, PHP built-in server (`php -S 0.0.0.0:8000`), SQLite database `database/rewards.db`
 
 ## Summary
 
 | Test ID | Test | Status |
 | ------- | ---- | ------ |
-| T01 | Validation test harness |  |
-| T02 | View Gift Card List |  |
-| T03 | View Gift Card Details |  |
-| T04 | Add Gift Card |  |
-| T05 | Update Gift Card |  |
-| T06 | Delete Gift Card |  |
-| T07 | Invalid or altered input handling |  |
-| T08 | Invalid Gift Card identifier handling |  |
+| T01 | Validation test harness | Pass |
+| T02 | View Gift Card List | Pass |
+| T03 | View Gift Card Details | Pass |
+| T04 | Add Gift Card | Pass |
+| T05 | Update Gift Card | Pass |
+| T06 | Delete Gift Card | Pass |
+| T07 | Invalid or altered input handling | Pass |
+| T08 | Invalid Gift Card identifier handling | Pass |
+| T09 | Admin login |  |
+| T10 | Customer login |  |
+| T11 | Invalid login |  |
+| T12 | Unauthenticated page access |  |
+| T13 | Customer attempts Admin page access |  |
+| T14 | Add Customer |  |
+| T15 | Successful redemption |  |
+| T16 | Insufficient point redemption |  |
 
 ---
 
@@ -93,6 +101,92 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 
 **Expected result:** Each request shows a safe "not found or invalid" message. There are no PHP errors and no records are changed.
 **Actual result:** Each request shows a safe "not found or invalid" message. There are no PHP errors and no records are changed.
-**Status:** Pass 
+**Status:** Pass
 
+---
 
+# HW4 Tests
+
+## T09: Admin login
+**Steps and input:**
+1. Open `/login.php` while logged out.
+2. Enter username `bsmith` and password `mysecret`. Click Login.
+3. Check which links appear in the navigation.
+
+**Expected result:** The Admin is logged in and sent to `card-list.php`. The navigation shows the Admin links (Add Gift Card, Add Customer) and a Logout link.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T10: Customer login
+**Steps and input:**
+1. Log out, then open `/login.php`.
+2. Enter username `pjones` and password `acrobat`. Click Login.
+3. Check which links appear in the navigation.
+
+**Expected result:** The Customer is logged in and sent to `card-list.php`. The navigation shows Customer links (My Profile, Redeem) and a Logout link. It does not show Add Gift Card or Add Customer.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T11: Invalid login
+**Steps and input:**
+1. Open `/login.php`.
+2. Try username `bsmith` with password `wrongpassword`.
+3. Try username `nobody` with any password.
+4. Compare the two error messages.
+
+**Expected result:** Both attempts fail and return to the login page with the same general message ("Invalid username or password."). The message does not say which part was wrong. No session is created.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T12: Unauthenticated page access
+**Steps and input:**
+1. Log out (or use a private browser window).
+2. Open each protected URL directly: `/card-list.php`, `/card-details.php?card_id=1`, `/card-add.php`, `/cust-add.php`, `/customer-profile.php`, `/redeem.php`.
+
+**Expected result:** Every request redirects to `login.php`, and no protected page content is shown.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T13: Customer attempts Admin page access
+**Steps and input:**
+1. Log in as `pjones` / `acrobat`.
+2. Type each Admin-only URL directly: `/card-add.php`, `/card-update.php?card_id=1`, `/card-delete.php?card_id=1`, `/cust-add.php`.
+3. Open `/card-details.php?card_id=1` and check for Update and Delete buttons.
+
+**Expected result:** Each Admin-only page shows an Access Denied message (HTTP 403) and no form or data. The details page shows no Update or Delete buttons for a Customer.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T14: Add Customer
+**Steps and input:**
+1. Log in as `bsmith` / `mysecret` and open `/cust-add.php`.
+2. Enter: Username = ___, Password = ___, First name = ___, Last name = ___, Account type = ___. Submit.
+3. Try the same username again.
+4. Check the database: `php -r '$p=new PDO("sqlite:database/rewards.db"); print_r($p->query("SELECT userId, userName, password, role FROM USER ORDER BY userId DESC LIMIT 1")->fetchAll(PDO::FETCH_ASSOC));'`
+
+**Expected result:** The customer is created with role Customer, and a matching ACCOUNT row is created. The confirmation page does not show the password. The stored password starts with `$2y$` (a hash, not the typed password). A repeated username is rejected with an error and no new row is added.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T15: Successful redemption
+**Steps and input:**
+1. Log in as `pjones` / `acrobat`. Open My Profile and note the starting points: ___.
+2. Open `/redeem.php`, choose a card that costs fewer points than the balance (card = ___, points required = ___), and click Confirm Redemption.
+3. Open My Profile again.
+4. Check the database: `php -r '$p=new PDO("sqlite:database/rewards.db"); print_r($p->query("SELECT * FROM REDEMPTION ORDER BY redeemId DESC LIMIT 1")->fetchAll(PDO::FETCH_ASSOC));'`
+
+**Expected result:** A success page shows the card and the new balance. One new REDEMPTION row exists (correct accountId, cardId, and pointsRedeemed). The account balance decreased by exactly the card's required points.
+**Actual result:**
+**Status:** Pass / Fail
+
+## T16: Insufficient point redemption
+**Steps and input:**
+1. Log in as `pjones` / `acrobat`. Note the current points: ___ and the REDEMPTION row count: ___.
+2. Open `/redeem.php` and choose a card that costs more points than the balance (card = ___, points required = ___). Click Confirm Redemption.
+3. Check My Profile and count REDEMPTION rows again.
+
+**Expected result:** An unsuccessful page explains that there are not enough points. No REDEMPTION row is created and the points balance does not change.
+**Actual result:**
+**Status:** Pass / Fail
+
+---
