@@ -126,7 +126,7 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 3. Check which links appear in the navigation.
 
 **Expected result:** The Customer is logged in and sent to `card-list.php`. The navigation shows Customer links (My Profile, Redeem) and a Logout link. It does not show Add Gift Card or Add Customer.
-**Actual result:** The Customer is logged in and sent to `card-list.php`. The navigation shows Customer links (My Profile, Redeem) and a Logout link. It does not show Add Gift Card or Add Customer. bsmith login works and shows as customer.
+**Actual result:** The Customer is logged in and sent to `card-list.php`. The navigation shows Customer links (My Profile, Redeem) and a Logout link. It does not show Add Gift Card or Add Customer. pjones login works and shows as customer.
 **Status:** Pass
 
 ## T11: Invalid login
@@ -156,7 +156,7 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 3. Open `/card-details.php?card_id=1` and check for Update and Delete buttons.
 
 **Expected result:** Each Admin-only page shows an Access Denied message (HTTP 403) and no form or data. The details page shows no Update or Delete buttons for a Customer.
-**Actual result:** ach Admin-only page shows an Access Denied message (HTTP 403) and no form or data. The details page shows no Update or Delete buttons for a Customer.
+**Actual result:** Each Admin-only page shows an Access Denied message (HTTP 403) and no form or data. The details page shows no Update or Delete buttons for a Customer.
 **Status:** Pass
 
 ## T14: Add Customer
