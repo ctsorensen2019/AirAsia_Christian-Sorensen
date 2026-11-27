@@ -22,7 +22,6 @@ One example of an AI suggestion you tested, changed, or rejected:
 11/14-11/15:
 The AI tool or tools used:
     -Claude
-    -GitHub Copilot
 The prompt or prompts you used:
     -Claude:
         >Prompt 1: I need you to follow these instructions with the AirAsia-GitHub-Repo.zip to improve the work I did for part 2 and tell me what to do for the other parts 3-8, do not fix it, just tell me how to do it so that I can learn for myself. Be succint, a lot of words will not be helpful, but if you need to show me the code to show me how to do it, go for it. Again, I want to learn for myself. cowboy-project-IS6465-group-3.zip is an example of what I have done in the past that I want to implement. Here are the requirements with the parts listed out in the pasted text that describes what to do for AirAsia Rewards Redemption System. Let me know if the gift card names are weird that I chose. Also make the nav, header, and footer pages for me.
@@ -38,3 +37,16 @@ A brief explanation of how you verified the final code and database behavior:
 
 
 11/27:
+
+The AI tool or tools used:
+    -Claude
+    -GitHub Copilot
+The prompt or prompts you used:
+    -Claude:
+        >Prompt 1: Help me do this part. Look at the web apps quiz study guide chat and your memories if you need more reference.
+    -GitHub Copilot: 
+        >Prompt 1:
+A brief explanation of how AI supported your work:
+    -
+One AI suggestion you tested, revised, or rejected:
+    -

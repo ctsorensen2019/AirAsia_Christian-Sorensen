@@ -1,3 +1,26 @@
+
+-- Insert user and admin account
+INSERT OR ignore INTO USER
+  (userId, userName, password, firstName, lastName, role)
+VALUES
+  (1, 'bsmith', '$2y$10$YPmor0Ri8NaaGDFiiopZDO8HK8JICHLk7zQT.vGZnfqaet3l85PX.','Bob','Builder', 'Admin');
+INSERT OR IGNORE INTO USER 
+  (userId, userName, password, firstName, lastName, role) 
+VALUES 
+  (2, 'dlee',    '$2y$10$aOAp7AFIp1ppJmu0bEffYeQmwZ1xbYY68JNg2V54g3h4XzP7n.nhK', 'Dana',   'Lee',     'Customer');
+INSERT OR IGNORE INTO USER 
+  (userId, userName, password, firstName, lastName, role) 
+VALUES 
+  (3, 'pjones',  '$2y$10$aOAp7AFIp1ppJmu0bEffYeQmwZ1xbYY68JNg2V54g3h4XzP7n.nhK', 'Cookie', 'Monster', 'Customer');
+INSERT OR IGNORE INTO USER 
+  (userId, userName, password, firstName, lastName, role) 
+VALUES 
+  (4, 'mgarcia', '$2y$10$aOAp7AFIp1ppJmu0bEffYeQmwZ1xbYY68JNg2V54g3h4XzP7n.nhK', 'Maria',  'Garcia',  'Customer');
+INSERT OR IGNORE INTO USER 
+  (userId, userName, password, firstName, lastName, role) 
+VALUES 
+  (5, 'tchen',   '$2y$10$aOAp7AFIp1ppJmu0bEffYeQmwZ1xbYY68JNg2V54g3h4XzP7n.nhK', 'Tom',     'Chen',    'Customer');
+
 -- Part 2: Insert five ACCOUNT records
 INSERT OR ignore INTO ACCOUNT (userId, accountType, points)
 VALUES (1,'USER', 5000);
