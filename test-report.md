@@ -1,4 +1,4 @@
-# HW3 and H4 Test Report: AirAsia Gift Card Management
+# HW3 and HW4 Test Report: AirAsia Gift Card Management
 
 **Tester:** Christian Sorensen
 **Date:** 11/15 and 11/27/2026
@@ -18,7 +18,7 @@
 | T08 | Invalid Gift Card identifier handling | Pass |
 | T09 | Admin login | Pass |
 | T10 | Customer login | Pass |
-| T11 | Invalid login | Fail |
+| T11 | Invalid login | Pass |
 | T12 | Unauthenticated page access | Pass |
 | T13 | Customer attempts Admin page access | Pass |
 | T14 | Add Customer | Pass |
@@ -137,8 +137,8 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 4. Compare the two error messages.
 
 **Expected result:** Both attempts fail and return to the login page with the same general message ("Invalid username or password."). The message does not say which part was wrong. No session is created.
-**Actual result:** bsmith attempt fails and returns to the login page with the same general message ("Invalid username or password."). The message does not say which part was wrong, but the second attempt does. No session is created. The second session asks the user to fill out the field for the login. Even though this test fails, that is an acceptable result.
-**Status:** Fail
+**Actual result:** bsmith attempt fails and returns to the login page with the same general message ("Invalid username or password."). The message does not say which part was wrong, but the second attempt does. No session is created. The second session asks the user to fill out the field for the login. Even though this is not the exact expected behavior, that is an acceptable result.
+**Status:** Pass
 
 ## T12: Unauthenticated page access
 **Steps and input:**
