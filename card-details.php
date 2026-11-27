@@ -1,7 +1,9 @@
 <?php
 $pageTitle = 'Gift Card Details';
 require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/validation.php';
+$user = requireLogin($pdo);
 
 $cardId = valid_id($_GET['card_id'] ?? null);
 $card = null;
@@ -38,8 +40,10 @@ require_once __DIR__ . '/includes/nav.php';
       </div>
 
       <div class="actions">
+<?php if ($user['role'] === 'Admin'): ?>
         <a class="btn" href="card-update.php?card_id=<?= (int)$card['cardId'] ?>">Update</a>
         <a class="btn btn-secondary" href="card-delete.php?card_id=<?= (int)$card['cardId'] ?>">Delete</a>
+<?php endif; ?>
         <a class="btn btn-secondary" href="card-list.php">Back to list</a>
       </div>
     </section>

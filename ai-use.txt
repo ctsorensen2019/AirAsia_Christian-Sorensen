@@ -43,7 +43,8 @@ The AI tool or tools used:
     -GitHub Copilot
 The prompt or prompts you used:
     -Claude:
-        >Prompt 1: Help me do this part. Look at the web apps quiz study guide chat and your memories if you need more reference.
+        >Prompt 1 Help me do this part. Look at the web apps quiz study guide chat and your memories if you need more reference. And these fit the requirements document. Here is what I have, I have the updated file, do not change t1-t8. ADd the things in that I asked you to and let me do the testing myself. Give me step by step instructions for hw4
+        >Prompt 2: Help me fill in the empty required files and help me rebuild the login.php and follow the lab6 and lab7 structure for these files. Let's get this working properly and follow the requirements guide. I have rebuilt the database and confirmed it works. We are now on the auth.php and authenticate.php part. Remember to follow the file structure in the instructions for HW4
     -GitHub Copilot: 
         >Prompt 1:
 A brief explanation of how AI supported your work:

@@ -1,6 +1,8 @@
 <?php
 $pageTitle = 'Gift Cards';
 require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/auth.php';
+$user = requireLogin($pdo);
 $cards = $pdo->query('SELECT cardId, cardName, points FROM GIFTCARD ORDER BY cardId')->fetchAll();
 
 require_once __DIR__ . '/includes/header.php';

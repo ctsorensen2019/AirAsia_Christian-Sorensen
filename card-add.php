@@ -1,7 +1,10 @@
 <?php
 $pageTitle = 'Add Gift Card';
 require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/validation.php';
+$user = requireLogin($pdo);
+requireRole($user, ['Admin']);
 
 $errors = [];
 $old = ['card_name' => '', 'card_type' => '', 'card_value' => '', 'points_required' => ''];

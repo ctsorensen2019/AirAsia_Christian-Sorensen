@@ -51,3 +51,33 @@ function validate_card(array $input): array {
     }
     return $errors;
 }
+
+
+// ---------------------------------------------------------------- customers ----
+
+// Allowed Account Type values (these are the types used in seed.sql).
+const ACCOUNT_TYPES = ['USER', 'BUSINESS'];
+
+// Same style as validate_card(): returns a list of error messages (empty list = valid).
+function validate_customer(array $input): array
+{
+    $errors = [];
+    $userName = trim((string)($input['username'] ?? ''));
+    if (!preg_match('/^[A-Za-z0-9_.-]{3,50}$/', $userName)) {
+        $errors[] = 'Username must be 3-50 letters, numbers, dots, dashes or underscores.';
+    }
+    $password = is_string($input['password'] ?? null) ? $input['password'] : '';
+    if (strlen($password) < 8 || strlen($password) > 72) {     // bcrypt only uses the first 72 bytes
+        $errors[] = 'Password must be 8-72 characters.';
+    }
+    foreach (['first_name' => 'First Name', 'last_name' => 'Last Name'] as $field => $label) {
+        $value = trim((string)($input[$field] ?? ''));
+        if ($value === '' || mb_strlen($value) > 100) {
+            $errors[] = $label . ' is required (1-100 characters).';
+        }
+    }
+    if (!in_array($input['account_type'] ?? '', ACCOUNT_TYPES, true)) {
+        $errors[] = 'Choose a valid Account Type.';
+    }
+    return $errors;
+}

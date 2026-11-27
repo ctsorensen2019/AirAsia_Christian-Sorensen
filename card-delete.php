@@ -1,7 +1,10 @@
 <?php
 $pageTitle = 'Delete Gift Card';
 require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/validation.php';
+$user = requireLogin($pdo);
+requireRole($user, ['Admin']);
 
 $cardId = valid_id($_GET['card_id'] ?? null);
 $card = false;
@@ -18,11 +21,17 @@ if ($cardId === null) {
 }
 
 // Delete only when the confirmation form was submitted with POST.
+$deleteError = '';
 if ($card && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    $stmt = $pdo->prepare('DELETE FROM GIFTCARD WHERE cardId = ?');
-    $stmt->execute([$cardId]);
-    header('Location: card-list.php');
-    exit;
+    try {
+        $stmt = $pdo->prepare('DELETE FROM GIFTCARD WHERE cardId = ?');
+        $stmt->execute([$cardId]);
+        header('Location: card-list.php');
+        exit;
+    } catch (PDOException $e) {
+        // A card that has been redeemed is referenced by REDEMPTION and cannot be deleted.
+        $deleteError = 'This gift card has been redeemed and cannot be deleted.';
+    }
 }
 
 require_once __DIR__ . '/includes/header.php';
@@ -32,6 +41,9 @@ require_once __DIR__ . '/includes/nav.php';
     <section class="panel form-narrow">
 <?php if ($card): ?>
       <h2>Delete Gift Card</h2>
+<?php if ($deleteError): ?>
+      <p class="error-summary"><?= htmlspecialchars($deleteError) ?></p>
+<?php endif; ?>
       <p>Are you sure you want to delete this gift card?</p>
       <p><strong><?= htmlspecialchars($card['cardName']) ?></strong> (ID <?= (int)$card['cardId'] ?>, <?= htmlspecialchars($card['cardType']) ?>, $<?= number_format((float)$card['cardValue'], 2) ?>, <?= number_format((int)$card['points']) ?> points)</p>
 
