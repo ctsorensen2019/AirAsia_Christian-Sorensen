@@ -16,16 +16,16 @@
 | T06 | Delete Gift Card | Pass |
 | T07 | Invalid or altered input handling | Pass |
 | T08 | Invalid Gift Card identifier handling | Pass |
-| T09 | Admin login |  |
-| T10 | Customer login |  |
-| T11 | Invalid login |  |
-| T12 | Unauthenticated page access |  |
-| T13 | Customer attempts Admin page access |  |
-| T14 | Add Customer |  |
-| T15 | Successful redemption |  |
-| T16 | Insufficient point redemption |  |
-| T17 | Log out | |
-| T18 | Customer profile shows only own data | |
+| T09 | Admin login | Pass |
+| T10 | Customer login | Pass |
+| T11 | Invalid login | Fail |
+| T12 | Unauthenticated page access | Pass |
+| T13 | Customer attempts Admin page access | Pass |
+| T14 | Add Customer | Pass |
+| T15 | Successful redemption | Pass |
+| T16 | Insufficient point redemption | Pass |
+| T17 | Log out | Pass |
+| T18 | Customer profile shows only own data | Pass |
 
 ---
 
@@ -116,8 +116,8 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 3. Check which links appear in the navigation.
 
 **Expected result:** The Admin is logged in and sent to `card-list.php`. The navigation shows the Admin links (Add Gift Card, Add Customer) and a Logout link.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** The Admin is logged in and sent to `card-list.php`. The navigation shows the Admin links (Add Gift Card, Add Customer) and a Logout link. bsmith login works and shows as admin.
+**Status:** Pass
 
 ## T10: Customer login
 **Steps and input:**
@@ -126,8 +126,8 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 3. Check which links appear in the navigation.
 
 **Expected result:** The Customer is logged in and sent to `card-list.php`. The navigation shows Customer links (My Profile, Redeem) and a Logout link. It does not show Add Gift Card or Add Customer.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** The Customer is logged in and sent to `card-list.php`. The navigation shows Customer links (My Profile, Redeem) and a Logout link. It does not show Add Gift Card or Add Customer. bsmith login works and shows as customer.
+**Status:** Pass
 
 ## T11: Invalid login
 **Steps and input:**
@@ -137,8 +137,8 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 4. Compare the two error messages.
 
 **Expected result:** Both attempts fail and return to the login page with the same general message ("Invalid username or password."). The message does not say which part was wrong. No session is created.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** bsmith attempt fails and returns to the login page with the same general message ("Invalid username or password."). The message does not say which part was wrong, but the second attempt does. No session is created. The second session asks the user to fill out the field for the login. Even though this test fails, that is an acceptable result.
+**Status:** Fail
 
 ## T12: Unauthenticated page access
 **Steps and input:**
@@ -146,8 +146,8 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 2. Open each protected URL directly: `/card-list.php`, `/card-details.php?card_id=1`, `/card-add.php`, `/cust-add.php`, `/customer-profile.php`, `/redeem.php`.
 
 **Expected result:** Every request redirects to `login.php`, and no protected page content is shown.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** Every request redirects to `login.php`, and no protected page content is shown.
+**Status:** Pass
 
 ## T13: Customer attempts Admin page access
 **Steps and input:**
@@ -156,40 +156,53 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 3. Open `/card-details.php?card_id=1` and check for Update and Delete buttons.
 
 **Expected result:** Each Admin-only page shows an Access Denied message (HTTP 403) and no form or data. The details page shows no Update or Delete buttons for a Customer.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** ach Admin-only page shows an Access Denied message (HTTP 403) and no form or data. The details page shows no Update or Delete buttons for a Customer.
+**Status:** Pass
 
 ## T14: Add Customer
 **Steps and input:**
 1. Log in as `bsmith` / `mysecret` and open `/cust-add.php`.
-2. Enter: Username = ___, Password = ___, First name = ___, Last name = ___, Account type = ___. Submit.
+2. Enter: Username = Billy, Password = Bob123123, First name = Billy, Last name = Bob, Account type = USER. Submit.
 3. Try the same username again.
 4. Check the database: `php -r '$p=new PDO("sqlite:database/rewards.db"); print_r($p->query("SELECT userId, userName, password, role FROM USER ORDER BY userId DESC LIMIT 1")->fetchAll(PDO::FETCH_ASSOC));'`
 
 **Expected result:** The customer is created with role Customer, and a matching ACCOUNT row is created. The confirmation page does not show the password. The stored password starts with `$2y$` (a hash, not the typed password). A repeated username is rejected with an error and no new row is added.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** The customer is created with role Customer, and a matching ACCOUNT row is created. The confirmation page does not show the password. The stored password starts with `$2y$` (a hash, not the typed password). A repeated username is rejected with an error and no new row is added. @ctsorensen2019 ➜ /workspaces/AirAsia_Christian-Sorensen (main) $ php -r '$p=new PDO("sqlite:database/rewards.db"); print_r($p->query("SELECT userId, userName, password, role FROM USER ORDER BY userId DESC LIMIT 1")->fetchAll(PDO::FETCH_ASSOC));
+> 
+> '
+Array
+(
+    [0] => Array
+        (
+            [userId] => 6
+            [userName] => Billy
+            [password] => $2y$10$PI4c5UAqx4y9L7vYcz/hK.gfalc3yCEfP/dewWr2P8TEC8mfvenk2
+            [role] => Customer
+        )
+
+)
+**Status:** Pass
 
 ## T15: Successful redemption
 **Steps and input:**
-1. Log in as `pjones` / `acrobat`. Open My Profile and note the starting points: ___.
-2. Open `/redeem.php`, choose a card that costs fewer points than the balance (card = ___, points required = ___), and click Confirm Redemption.
+1. Log in as `pjones` / `acrobat`. Open My Profile and note the starting points: 12,500.
+2. Open `/redeem.php`, choose a card that costs fewer points than the balance (card = Bronze, points required = 2,000), and click Confirm Redemption.
 3. Open My Profile again.
 4. Check the database: `php -r '$p=new PDO("sqlite:database/rewards.db"); print_r($p->query("SELECT * FROM REDEMPTION ORDER BY redeemId DESC LIMIT 1")->fetchAll(PDO::FETCH_ASSOC));'`
 
 **Expected result:** A success page shows the card and the new balance. One new REDEMPTION row exists (correct accountId, cardId, and pointsRedeemed). The account balance decreased by exactly the card's required points.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** A success page shows the card and the new balance. One new REDEMPTION row exists (correct accountId, cardId, and pointsRedeemed). The account balance decreased by exactly the card's required points.
+**Status:** Pass 
 
 ## T16: Insufficient point redemption
 **Steps and input:**
-1. Log in as `pjones` / `acrobat`. Note the current points: ___ and the REDEMPTION row count: ___.
-2. Open `/redeem.php` and choose a card that costs more points than the balance (card = ___, points required = ___). Click Confirm Redemption.
+1. Log in as `pjones` / `acrobat`. Note the current points: 10,500 and the REDEMPTION row count: 7, last row only has two cards, the rest of the rows have 3.
+2. Open `/redeem.php` and choose a card that costs more points than the balance (card = 	Platinum 2, points required = 20,250). Click Confirm Redemption.
 3. Check My Profile and count REDEMPTION rows again.
 
 **Expected result:** An unsuccessful page explains that there are not enough points. No REDEMPTION row is created and the points balance does not change.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** An unsuccessful page explains that there are not enough points. No REDEMPTION row is created and the points balance does not change.
+**Status:** Pass
 
 ---
 
@@ -200,8 +213,8 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 3. Press the browser Back button, then open `/card-list.php` directly.
 
 **Expected result:** The user is returned to `login.php` with a logged-out message. Back and direct access redirect to `login.php`, and no protected content is shown.
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** The user is returned to `login.php` with a logged-out message. Back and direct access redirect to `login.php`, and no protected content is shown.
+**Status:** Pass
 
 ## T18: Customer profile shows only own data
 **Steps and input:**
@@ -210,5 +223,5 @@ See invalid-card-id.png for what I did for card-details (https://fictional-journ
 3. Log out, log in as `bsmith` / `mysecret`, and open `/customer-profile.php`.
 
 **Expected result:** The profile always shows only the logged-in Customer's name, account type and points, and ignores any ID in the URL. The Admin sees an Access Denied message (HTTP 403).
-**Actual result:**
-**Status:** Pass / Fail
+**Actual result:** The profile always shows only the logged-in Customer's name, account type and points, and ignores any ID in the URL. The Admin sees an Access Denied message (HTTP 403). pjones has an ID of 3, so it is confirmed to ignore IDs in the URL.
+**Status:** Pass 
